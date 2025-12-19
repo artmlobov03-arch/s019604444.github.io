@@ -106,8 +106,72 @@
       font-weight: 600;
       text-decoration: none;
       border-bottom: 1px solid rgba(32, 178, 170, 0.1);
+      transition: var(--transition);
     }
-    .mobile-menu a:hover { color: var(--primary); background: rgba(32, 178, 170, 0.08); }
+    .mobile-menu a:hover { 
+      color: var(--primary); 
+      background: rgba(32, 178, 170, 0.08); 
+    }
+
+    /* ==================== NAV LINKS - ОБНОВЛЕННЫЕ СТИЛИ ==================== */
+    .nav-links {
+      display: none;
+    }
+    @media (min-width: 992px) {
+      .nav-links {
+        display: flex;
+        gap: 40px;
+        align-items: center;
+      }
+      .nav-links a {
+        color: var(--dark);
+        font-weight: 600;
+        font-size: 16px;
+        position: relative;
+        text-decoration: none;
+        transition: var(--transition);
+        padding: 8px 0;
+      }
+      .nav-links a:hover { 
+        color: var(--primary);
+      }
+      .nav-links a::after {
+        content: ''; 
+        position: absolute; 
+        bottom: -8px; 
+        left: 0; 
+        width: 0; 
+        height: 2px;
+        background: var(--primary); 
+        transition: var(--transition);
+      }
+      .nav-links a:hover::after { 
+        width: 100%; 
+      }
+    }
+
+    /* ==================== КНОПКА ЗАПИСАТЬСЯ ОНЛАЙН ==================== */
+    .header-btn {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: var(--white);
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 16px;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: 0 4px 15px rgba(32, 178, 170, 0.3);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .header-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(32, 178, 170, 0.4);
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+    }
 
     /* ==================== HERO WITH VIDEO ==================== */
     .hero {
@@ -498,34 +562,98 @@
     .checkbox-group label { font-weight:normal; font-size:14px; color: var(--gray); line-height:1.4; }
     .privacy-link { color:var(--primary); text-decoration:none; font-weight:600; }
     .privacy-link:hover { text-decoration:underline; }
+    
+    /* ==================== ОБНОВЛЕННАЯ КНОПКА ОТПРАВИТЬ ЗАЯВКУ ==================== */
     .submit-btn-desktop {
-      width:100%; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); color:white; border:none; padding:15px;
-      border-radius:10px; font-size:18px; font-weight:bold; cursor:pointer;
-      transition:var(--transition); text-transform:uppercase; letter-spacing:0.5px;
-      display:flex; align-items:center; justify-content:center; gap:10px;
+      width:100%; 
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); 
+      color:white; 
+      border:none; 
+      padding:15px;
+      border-radius:10px; 
+      font-size:18px; 
+      font-weight:bold; 
+      cursor:pointer;
+      transition:var(--transition); 
+      text-transform:uppercase; 
+      letter-spacing:0.5px;
+      display:flex; 
+      align-items:center; 
+      justify-content:center; 
+      gap:10px;
     }
-    .submit-btn-desktop:hover:not(:disabled) { transform:translateY(-2px); box-shadow:0 5px 15px rgba(32, 178, 170, 0.4); }
-    .submit-btn-desktop:disabled { background:#bdc3c7; cursor:not-allowed; }
+    .submit-btn-desktop:hover:not(:disabled) { 
+      transform:translateY(-2px); 
+      box-shadow:0 5px 15px rgba(32, 178, 170, 0.4); 
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+    }
+    .submit-btn-desktop:disabled { 
+      background:#bdc3c7; 
+      cursor:not-allowed; 
+    }
+    
     .submit-btn-mobile {
-      display:none; position:fixed; bottom:0; left:0; right:0; width:100%;
-      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); color:white; border:none; padding:20px;
-      font-size:18px; font-weight:bold; cursor:pointer; text-transform:uppercase;
-      letter-spacing:0.5px; z-index:1002; min-height:70px;
+      display:none; 
+      position:fixed; 
+      bottom:0; 
+      left:0; 
+      right:0; 
+      width:100%;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); 
+      color:white; 
+      border:none; 
+      padding:20px;
+      font-size:18px; 
+      font-weight:bold; 
+      cursor:pointer; 
+      text-transform:uppercase;
+      letter-spacing:0.5px; 
+      z-index:1002; 
+      min-height:70px;
       box-shadow:0 -2px 20px rgba(0,0,0,0.3);
     }
-    .submit-btn-mobile:active:not(:disabled) { background: var(--primary-dark); }
-    .submit-btn-mobile:disabled { background:#bdc3c7; cursor:not-allowed; }
+    .submit-btn-mobile:active:not(:disabled) { 
+      background: var(--primary-dark); 
+    }
+    .submit-btn-mobile:disabled { 
+      background:#bdc3c7; 
+      cursor:not-allowed; 
+    }
+    
     @media (max-width:480px) {
       .submit-btn-desktop { display:none; }
       .submit-btn-mobile { display:block; }
     }
-    .message { padding:15px; border-radius:10px; margin-bottom:20px; text-align:center; font-weight:600; flex-shrink:0; }
-    .success { background:rgba(32, 178, 170, 0.15); color: var(--primary-dark); border:1px solid rgba(32, 178, 170, 0.3); }
-    .error { background:rgba(255, 105, 180, 0.15); color: var(--secondary); border:1px solid rgba(255, 105, 180, 0.3); }
+    
+    .message { 
+      padding:15px; 
+      border-radius:10px; 
+      margin-bottom:20px; 
+      text-align:center; 
+      font-weight:600; 
+      flex-shrink:0; 
+    }
+    .success { 
+      background:rgba(32, 178, 170, 0.15); 
+      color: var(--primary-dark); 
+      border:1px solid rgba(32, 178, 170, 0.3); 
+    }
+    .error { 
+      background:rgba(255, 105, 180, 0.15); 
+      color: var(--secondary); 
+      border:1px solid rgba(255, 105, 180, 0.3); 
+    }
     .hidden { display:none; }
-    .error-message { color: var(--secondary); font-size:12px; margin-top:5px; display:none; }
-    .loading { display:inline-block; width:20px; height:20px; border:3px solid var(--white); border-top-color:transparent; border-radius:50%; animation:spin 1s ease-in-out infinite; margin-right:10px; }
-    @keyframes spin { to { transform:rotate(360deg); } }
+    .error-message { 
+      color: var(--secondary); 
+      font-size:12px; 
+      margin-top:5px; 
+      display:none; 
+    }
+    
+    /* УДАЛЕНА АНИМАЦИЯ КРУЖОЧКА */
+    /* .loading { display:inline-block; width:20px; height:20px; border:3px solid var(--white); border-top-color:transparent; border-radius:50%; animation:spin 1s ease-in-out infinite; margin-right:10px; }
+    @keyframes spin { to { transform:rotate(360deg); } } */
 
     /* ==================== FOOTER ==================== */
     footer {
@@ -533,34 +661,57 @@
       padding: 80px 0 40px;
       color: var(--light);
     }
-    footer .container > div {
+    .footer-columns {
       display: grid;
       grid-template-columns: 1fr;
       gap: 40px;
       margin-bottom: 60px;
     }
-    footer h3, footer h4 {
+    @media (min-width: 768px) {
+      .footer-columns {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 40px;
+      }
+    }
+    .footer-column {
+      text-align: center;
+    }
+    @media (min-width: 768px) {
+      .footer-column {
+        text-align: left;
+      }
+    }
+    .footer-column h3, .footer-column h4 {
       font-family: 'Playfair Display', serif;
       font-size: 24px;
       color: var(--primary);
       margin-bottom: 20px;
     }
-    footer p {
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 15px;
+      display: block;
+    }
+    .footer-logo span {
+      color: var(--secondary);
+    }
+    .footer-description {
       color: #B0BEC5;
       line-height: 1.8;
-    }
-    footer a {
-      color: #B0BEC5;
-      text-decoration: none;
-      transition: var(--transition);
-    }
-    footer a:hover {
-      color: var(--primary);
+      margin-bottom: 20px;
     }
     .social-icons {
       display: flex;
       gap: 15px;
-      margin-top: 20px;
+      justify-content: center;
+    }
+    @media (min-width: 768px) {
+      .social-icons {
+        justify-content: flex-start;
+      }
     }
     .social-icons a {
       display: flex;
@@ -577,6 +728,42 @@
       background: var(--primary);
       color: var(--white);
       transform: translateY(-3px);
+    }
+    .footer-contact p {
+      color: #B0BEC5;
+      line-height: 1.9;
+      margin-bottom: 10px;
+    }
+    .footer-contact a {
+      color: var(--primary);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    .footer-contact a:hover {
+      color: var(--primary-light);
+      text-decoration: underline;
+    }
+    .footer-nav ul {
+      list-style: none;
+    }
+    .footer-nav li {
+      margin-bottom: 12px;
+    }
+    .footer-nav a {
+      color: #B0BEC5;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    .footer-nav a:hover {
+      color: var(--primary);
+      padding-left: 5px;
+    }
+    .footer-bottom {
+      text-align: center;
+      padding-top: 40px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      color: #666;
+      font-size: 13px;
     }
 
     /* ==================== VIDEO FALLBACK ==================== */
@@ -607,7 +794,6 @@
       .specialists-grid { grid-template-columns: repeat(2, 1fr); }
       h2 { font-size: 42px; }
       section:not(.hero) { padding: 100px 0; }
-      footer .container > div { grid-template-columns: repeat(2, 1fr); }
     }
 
     /* ДЕСКТОП */
@@ -622,12 +808,26 @@
         font-weight: 600;
         font-size: 16px;
         position: relative;
+        text-decoration: none;
+        transition: var(--transition);
+        padding: 8px 0;
+      }
+      .nav-links a:hover { 
+        color: var(--primary);
       }
       .nav-links a::after {
-        content: ''; position: absolute; bottom: -8px; left: 0; width: 0; height: 2px;
-        background: var(--primary); transition: var(--transition);
+        content: ''; 
+        position: absolute; 
+        bottom: -8px; 
+        left: 0; 
+        width: 0; 
+        height: 2px;
+        background: var(--primary); 
+        transition: var(--transition);
       }
-      .nav-links a:hover::after { width: 100%; }
+      .nav-links a:hover::after { 
+        width: 100%; 
+      }
       .burger { display: none; }
 
       .hero h1 { font-size: 64px; }
@@ -636,11 +836,6 @@
       .stats { margin-left: 0; margin-right: 0; }
       .services-grid { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
       .specialists-grid { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
-      
-      footer .container > div {
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-        text-align: left;
-      }
     }
 
     @media (min-width: 1200px) {
@@ -660,7 +855,7 @@
         <li><a href="#appointment">Запись</a></li>
         <li><a href="#contact">Контакты</a></li>
       </ul>
-      <button class="btn open-form"><i class="fas fa-calendar-alt"></i> Записаться онлайн</button>
+      <button class="header-btn open-form"><i class="fas fa-calendar-alt"></i> Записаться онлайн</button>
       <div class="burger" id="burger">
         <span></span><span></span><span></span>
       </div>
@@ -915,63 +1110,63 @@
           <div class="error-message" id="privacyError">Необходимо ваше согласие</div>
           <button type="submit" class="submit-btn-desktop" id="submitBtnDesktop">
             <span id="submitTextDesktop">Отправить заявку</span>
-            <span id="submitLoadingDesktop" class="loading hidden"></span>
           </button>
         </form>
       </div>
     </div>
     <button type="submit" class="submit-btn-mobile hidden" id="submitBtnMobile" form="feedbackForm">
       <span id="submitTextMobile">Отправить заявку</span>
-      <span id="submitLoadingMobile" class="loading hidden"></span>
     </button>
   </div>
 
   <!-- ФУТЕР -->
   <footer id="contact">
     <div class="container">
-      <div style="display:grid; grid-template-columns:1fr; gap:50px; margin-bottom:60px;">
-        <div>
-          <h3 style="font-family: 'Playfair Display', serif; font-size:32px; color:var(--primary); margin-bottom:20px;">Lum<span style="color:var(--secondary);">é</span></h3>
-          <p style="color:#B0BEC5; line-height:1.8; max-width:400px;">
-            Премиальный салон красоты в Москве. Мы создаем красоту, которая вдохновляет. Профессиональные мастера, качественные материалы и индивидуальный подход к каждому клиенту.
+      <div class="footer-columns">
+        <!-- Колонка 1: Lumé -->
+        <div class="footer-column">
+          <div class="footer-logo">Lum<span>é</span></div>
+          <p class="footer-description">
+            Премиальный салон красоты в Москве. Мы создаем красоту, которая вдохновляет. Профессиональные мастера, качественные материалы и индивидуальный подход.
           </p>
           <div class="social-icons">
             <a href="#"><i class="fab fa-instagram"></i></a>
             <a href="#"><i class="fab fa-facebook-f"></i></a>
             <a href="#"><i class="fab fa-vk"></i></a>
             <a href="#"><i class="fab fa-telegram"></i></a>
-            <a href="#"><i class="fab fa-whatsapp"></i></a>
           </div>
         </div>
-        <div>
+        
+        <!-- Колонка 2: Контакты -->
+        <div class="footer-column">
           <h4>Контакты</h4>
-          <p>
-            <strong>Адрес:</strong> г. Москва, ул. Тверская, д. 18<br>
-            <strong>Телефон:</strong> <a href="tel:+74951234567">+7 (495) 123-45-67</a><br>
-            <strong>WhatsApp:</strong> <a href="https://wa.me/79991234567">+7 (999) 123-45-67</a><br>
-            <strong>E-mail:</strong> <a href="mailto:info@lume-beauty.ru">info@lume-beauty.ru</a><br>
-            <strong>Режим работы:</strong> ежедневно 9:00–21:00
-          </p>
+          <div class="footer-contact">
+            <p><strong>Адрес:</strong> г. Москва, ул. Тверская, д. 18</p>
+            <p><strong>Телефон:</strong> <a href="tel:+74951234567">+7 (495) 123-45-67</a></p>
+            <p><strong>WhatsApp:</strong> <a href="https://wa.me/79991234567">+7 (999) 123-45-67</a></p>
+            <p><strong>E-mail:</strong> <a href="mailto:info@lume-beauty.ru">info@lume-beauty.ru</a></p>
+            <p><strong>Режим работы:</strong><br>Пн-Пт: 9:00–21:00<br>Сб-Вс: 10:00–20:00</p>
+          </div>
         </div>
-        <div>
+        
+        <!-- Колонка 3: Навигация -->
+        <div class="footer-column">
           <h4>Навигация</h4>
-          <ul style="list-style:none; line-height:2.2;">
-            <li><a href="#services">Услуги</a></li>
-            <li><a href="#specialists">Мастера</a></li>
-            <li><a href="#appointment">Запись</a></li>
-            <li><a href="#" class="open-form">Онлайн-запись</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Подписка</h4>
-          <p>Подпишитесь на рассылку, чтобы первыми узнавать об акциях и новых услугах</p>
-          <form style="display:flex; gap:10px; margin-top:15px;">
-            <input type="email" placeholder="Ваш email" style="flex:1; padding:12px; border-radius:8px; border:none;">
-            <button type="submit" style="background:var(--primary); color:white; border:none; padding:12px 20px; border-radius:8px; cursor:pointer;"><i class="fas fa-paper-plane"></i></button>
-          </form>
+          <nav class="footer-nav">
+            <ul>
+              <li><a href="#services">Услуги</a></li>
+              <li><a href="#specialists">Наши мастера</a></li>
+              <li><a href="#appointment">Запись на прием</a></li>
+              <li><a href="#" class="open-form">Онлайн-запись</a></li>
+              <li><a href="#contact">Контакты</a></li>
+              <li><a href="#">Акции и скидки</a></li>
+              <li><a href="#">Подарочные сертификаты</a></li>
+            </ul>
+          </nav>
         </div>
       </div>
-      <div style="text-align:center; padding-top:40px; border-top:1px solid rgba(255,255,255,0.1); color:#666; font-size:13px;">
+      
+      <div class="footer-bottom">
         <p>
           © 2023 Lumé — премиальный салон красоты. Все права защищены.<br>
           ООО "Люме Бьюти", ИНН 7701234567, ОГРН 1234567890123
@@ -1007,8 +1202,6 @@
     const submitBtnMobile = document.getElementById('submitBtnMobile');
     const submitTextDesktop = document.getElementById('submitTextDesktop');
     const submitTextMobile = document.getElementById('submitTextMobile');
-    const submitLoadingDesktop = document.getElementById('submitLoadingDesktop');
-    const submitLoadingMobile = document.getElementById('submitLoadingMobile');
     const phoneInput = document.getElementById('phone');
     document.querySelectorAll('.open-form').forEach(btn => btn.addEventListener('click', openForm));
 
@@ -1152,10 +1345,6 @@
       }
       submitBtnDesktop.disabled = true;
       submitBtnMobile.disabled = true;
-      submitTextDesktop.classList.add('hidden');
-      submitTextMobile.classList.add('hidden');
-      submitLoadingDesktop.classList.remove('hidden');
-      submitLoadingMobile.classList.remove('hidden');
       hideMessage();
       try {
         const formData = new FormData(form);
@@ -1174,10 +1363,6 @@
       } finally {
         submitBtnDesktop.disabled = false;
         submitBtnMobile.disabled = false;
-        submitTextDesktop.classList.remove('hidden');
-        submitTextMobile.classList.remove('hidden');
-        submitLoadingDesktop.classList.add('hidden');
-        submitLoadingMobile.classList.add('hidden');
       }
     }
     form.addEventListener('submit', function(e) {
