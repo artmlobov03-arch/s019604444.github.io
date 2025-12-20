@@ -113,7 +113,7 @@
       background: rgba(32, 178, 170, 0.08); 
     }
 
-    /* ==================== NAV LINKS - ОБНОВЛЕННЫЕ СТИЛИ ==================== */
+    /* ==================== NAV LINKS ==================== */
     .nav-links {
       display: none;
     }
@@ -460,7 +460,7 @@
     .form-section { 
       background: linear-gradient(135deg, rgba(32, 178, 170, 0.05) 0%, rgba(255, 255, 255, 1) 100%);
     }
-    form {
+    .appointment-form {
       max-width: 600px;
       margin: 0 auto;
       background: var(--white);
@@ -486,7 +486,7 @@
       border-color: var(--primary);
       box-shadow: 0 0 0 3px rgba(32, 178, 170, 0.1);
     }
-    button[type="submit"] {
+    .form-submit-btn {
       width: 100%;
       background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
       color: var(--white);
@@ -498,10 +498,58 @@
       cursor: pointer;
       margin-top: 20px;
       transition: var(--transition);
+      position: relative;
+      overflow: hidden;
     }
-    button[type="submit"]:hover {
+    .form-submit-btn:hover:not(:disabled) {
       transform: translateY(-3px);
       box-shadow: 0 10px 25px rgba(32, 178, 170, 0.3);
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+    }
+    .form-submit-btn:disabled {
+      background: #bdc3c7;
+      cursor: not-allowed;
+    }
+    .form-submit-btn .btn-text {
+      display: inline-block;
+      transition: var(--transition);
+    }
+    .form-submit-btn .btn-loading {
+      display: none;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .form-submit-btn.loading .btn-text {
+      opacity: 0;
+    }
+    .form-submit-btn.loading .btn-loading {
+      display: inline-block;
+    }
+    .loading-spinner {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--white);
+      border-top-color: transparent;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .form-status {
+      margin-top: 20px;
+      text-align: center;
+      font-weight: 600;
+      min-height: 24px;
+    }
+    .form-status.success {
+      color: var(--primary);
+    }
+    .form-status.error {
+      color: var(--secondary);
     }
 
     /* ==================== MODAL FORM ==================== */
@@ -563,7 +611,6 @@
     .privacy-link { color:var(--primary); text-decoration:none; font-weight:600; }
     .privacy-link:hover { text-decoration:underline; }
     
-    /* ==================== ОБНОВЛЕННАЯ КНОПКА ОТПРАВИТЬ ЗАЯВКУ ==================== */
     .submit-btn-desktop {
       width:100%; 
       background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); 
@@ -650,10 +697,6 @@
       margin-top:5px; 
       display:none; 
     }
-    
-    /* УДАЛЕНА АНИМАЦИЯ КРУЖОЧКА */
-    /* .loading { display:inline-block; width:20px; height:20px; border:3px solid var(--white); border-top-color:transparent; border-radius:50%; animation:spin 1s ease-in-out infinite; margin-right:10px; }
-    @keyframes spin { to { transform:rotate(360deg); } } */
 
     /* ==================== FOOTER ==================== */
     footer {
@@ -900,7 +943,7 @@
       <h2>Наши услуги</h2>
       <div class="services-grid">
         <div class="service-card">
-          <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Парикмахерские услуги" class="service-img">
+          <img src="фото1.jpg" alt="Парикмахерские услуги" class="service-img">
           <div class="service-info">
             <h3>Парикмахерские услуги</h3>
             <p>Стрижки, укладки, окрашивание, кератиновое восстановление</p>
@@ -921,7 +964,7 @@
           </div>
         </div>
         <div class="service-card">
-          <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Ногтевой сервис" class="service-img">
+          <img src="фото2.jpg" alt="Ногтевой сервис" class="service-img">
           <div class="service-info">
             <h3>Ногтевой сервис</h3>
             <p>Маникюр, педикюр, наращивание, дизайн ногтей</p>
@@ -942,7 +985,7 @@
           </div>
         </div>
         <div class="service-card">
-          <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Косметология" class="service-img">
+          <img src="фото3.jpg" alt="Косметология" class="service-img">
           <div class="service-info">
             <h3>Косметология</h3>
             <p>Уходовые процедуры, чистка лица, инъекционная косметология</p>
@@ -963,7 +1006,7 @@
           </div>
         </div>
         <div class="service-card">
-          <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Массаж и SPA" class="service-img">
+          <img src="фото4.jpg" alt="Массаж и SPA" class="service-img">
           <div class="service-info">
             <h3>Массаж и SPA</h3>
             <p>Расслабляющие и лечебные массажи, SPA-программы</p>
@@ -993,7 +1036,7 @@
       <h2>Наши мастера</h2>
       <div class="specialists-grid">
         <div class="specialist-card">
-          <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Анна Смирнова" class="specialist-img">
+          <img src="фото5.avif" alt="Анна Смирнова" class="specialist-img">
           <div class="specialist-info">
             <h3>Анна Смирнова</h3>
             <div class="position">Топ-стилист</div>
@@ -1002,7 +1045,7 @@
           </div>
         </div>
         <div class="specialist-card">
-          <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Елена Волкова" class="specialist-img">
+          <img src="фото6.jpg" alt="Елена Волкова" class="specialist-img">
           <div class="specialist-info">
             <h3>Елена Волкова</h3>
             <div class="position">Косметолог-эстетист</div>
@@ -1011,7 +1054,7 @@
           </div>
         </div>
         <div class="specialist-card">
-          <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Мария Иванова" class="specialist-img">
+          <img src="фото7.webp" alt="Мария Иванова" class="specialist-img">
           <div class="specialist-info">
             <h3>Мария Иванова</h3>
             <div class="position">Ногтевой мастер</div>
@@ -1020,7 +1063,7 @@
           </div>
         </div>
         <div class="specialist-card">
-          <img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Ольга Петрова" class="specialist-img">
+          <img src="фото8.jpg" alt="Ольга Петрова" class="specialist-img">
           <div class="specialist-info">
             <h3>Ольга Петрова</h3>
             <div class="position">Массажист</div>
@@ -1032,29 +1075,34 @@
     </div>
   </section>
 
-  <!-- ЗАПИСЬ -->
+  <!-- ЗАПИСЬ НА ПРИЕМ -->
   <section id="appointment" class="form-section">
     <div class="container">
       <h2>Запись на прием</h2>
-      <form id="appointmentForm">
-        <input type="text" placeholder="Ваше имя" required>
-        <input type="tel" placeholder="+7 (___) ___-__-__" required>
-        <input type="email" placeholder="E-mail" required>
-        <select required>
+      <form class="appointment-form" id="appointmentForm">
+        <input type="text" id="appointmentName" placeholder="Ваше имя" required>
+        <input type="tel" id="appointmentPhone" placeholder="+7 (___) ___-__-__" required>
+        <input type="email" id="appointmentEmail" placeholder="E-mail" required>
+        <select id="appointmentService" required>
           <option value="" disabled selected>Выберите услугу</option>
-          <option>Парикмахерские услуги</option>
-          <option>Ногтевой сервис</option>
-          <option>Косметология</option>
-          <option>Массаж и SPA</option>
-          <option>Макияж</option>
-          <option>Брови и ресницы</option>
-          <option>Депиляция</option>
-          <option>Консультация</option>
+          <option value="Парикмахерские услуги">Парикмахерские услуги</option>
+          <option value="Ногтевой сервис">Ногтевой сервис</option>
+          <option value="Косметология">Косметология</option>
+          <option value="Массаж и SPA">Массаж и SPA</option>
+          <option value="Макияж">Макияж</option>
+          <option value="Брови и ресницы">Брови и ресницы</option>
+          <option value="Депиляция">Депиляция</option>
+          <option value="Консультация">Консультация</option>
         </select>
-        <input type="datetime-local" required>
-        <textarea placeholder="Дополнительные пожелания" rows="4"></textarea>
-        <button type="submit"><i class="fas fa-paper-plane"></i> Записаться</button>
-        <p id="formStatus" style="margin-top:20px; text-align:center; font-weight:600; color: var(--primary);"></p>
+        <input type="datetime-local" id="appointmentDate" required>
+        <textarea id="appointmentComment" placeholder="Дополнительные пожелания" rows="4"></textarea>
+        <button type="submit" class="form-submit-btn" id="appointmentSubmitBtn">
+          <span class="btn-text"><i class="fas fa-paper-plane"></i> Записаться</span>
+          <span class="btn-loading">
+            <span class="loading-spinner"></span>
+          </span>
+        </button>
+        <div class="form-status" id="appointmentStatus"></div>
       </form>
     </div>
   </section>
@@ -1182,16 +1230,146 @@
       document.getElementById('mobileMenu').classList.toggle('active');
     });
 
-    document.getElementById('appointmentForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      document.getElementById('formStatus').textContent = 'Спасибо! Мы свяжемся с вами для подтверждения записи.';
-      document.getElementById('formStatus').style.color = 'var(--primary)';
-      setTimeout(() => {
-        document.getElementById('formStatus').textContent = '';
-      }, 5000);
-      this.reset();
+    // Настройки для Telegram бота
+    const TELEGRAM_BOT_TOKEN = '7541380845:AAHtB0gs54lFhJ80HksSKgxrOhCy07Z8r24'; // Замените на реальный токен
+    const TELEGRAM_CHAT_ID = '@id000921'; // Ваш ID Telegram или канала
+    
+    // Функция для отправки данных в Telegram
+    async function sendToTelegram(formData) {
+      try {
+        const message = `🎀 Новая заявка с сайта Lumé 🎀\n\n` +
+                       `👤 Имя: ${formData.name}\n` +
+                       `📞 Телефон: ${formData.phone}\n` +
+                       `📧 Email: ${formData.email}\n` +
+                       `💆 Услуга: ${formData.service}\n` +
+                       `📅 Дата и время: ${formData.date}\n` +
+                       `💬 Комментарий: ${formData.comment || 'Не указано'}\n` +
+                       `🕒 Время отправки: ${new Date().toLocaleString('ru-RU')}`;
+        
+        const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+        
+        const response = await fetch(url, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            chat_id: TELEGRAM_CHAT_ID,
+            text: message,
+            parse_mode: 'HTML'
+          })
+        });
+        
+        return response.ok;
+      } catch (error) {
+        console.error('Ошибка отправки в Telegram:', error);
+        return false;
+      }
+    }
+
+    // Форматирование телефона
+    function formatPhoneNumber(value) {
+      let numbers = value.replace(/\D/g, '');
+      if (numbers.startsWith('7') || numbers.startsWith('8')) numbers = '7' + numbers.substring(1);
+      numbers = numbers.substring(0, 11);
+      if (numbers.length === 0) return '';
+      else if (numbers.length <= 1) return '+7';
+      else if (numbers.length <= 4) return `+7 (${numbers.substring(1, 4)}`;
+      else if (numbers.length <= 7) return `+7 (${numbers.substring(1, 4)}) ${numbers.substring(4, 7)}`;
+      else if (numbers.length <= 9) return `+7 (${numbers.substring(1, 4)}) ${numbers.substring(4, 7)}-${numbers.substring(7, 9)}`;
+      else return `+7 (${numbers.substring(1, 4)}) ${numbers.substring(4, 7)}-${numbers.substring(7, 9)}-${numbers.substring(9, 11)}`;
+    }
+
+    // Обработка формы записи на прием
+    const appointmentForm = document.getElementById('appointmentForm');
+    const appointmentSubmitBtn = document.getElementById('appointmentSubmitBtn');
+    const appointmentStatus = document.getElementById('appointmentStatus');
+    const appointmentPhone = document.getElementById('appointmentPhone');
+
+    // Форматирование телефона в реальном времени
+    appointmentPhone.addEventListener('input', function(e) {
+      const oldValue = e.target.value;
+      const newValue = formatPhoneNumber(oldValue);
+      e.target.value = newValue;
     });
 
+    appointmentForm.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      // Валидация формы
+      const name = document.getElementById('appointmentName').value.trim();
+      const phone = document.getElementById('appointmentPhone').value.trim();
+      const email = document.getElementById('appointmentEmail').value.trim();
+      const service = document.getElementById('appointmentService').value;
+      const date = document.getElementById('appointmentDate').value;
+      const comment = document.getElementById('appointmentComment').value.trim();
+      
+      if (!name || !phone || !email || !service || !date) {
+        appointmentStatus.textContent = 'Пожалуйста, заполните все обязательные поля';
+        appointmentStatus.className = 'form-status error';
+        return;
+      }
+      
+      // Проверка телефона
+      const cleanPhone = phone.replace(/\D/g, '');
+      if (cleanPhone.length < 11) {
+        appointmentStatus.textContent = 'Пожалуйста, введите корректный номер телефона';
+        appointmentStatus.className = 'form-status error';
+        return;
+      }
+      
+      // Проверка email
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        appointmentStatus.textContent = 'Пожалуйста, введите корректный email';
+        appointmentStatus.className = 'form-status error';
+        return;
+      }
+      
+      // Показываем индикатор загрузки
+      appointmentSubmitBtn.disabled = true;
+      appointmentSubmitBtn.classList.add('loading');
+      appointmentStatus.textContent = '';
+      
+      // Формируем данные для отправки
+      const formData = {
+        name,
+        phone,
+        email,
+        service,
+        date: new Date(date).toLocaleString('ru-RU'),
+        comment
+      };
+      
+      try {
+        // Отправляем в Telegram
+        const success = await sendToTelegram(formData);
+        
+        if (success) {
+          appointmentStatus.textContent = 'Спасибо! Ваша заявка отправлена. Мы свяжемся с вами в ближайшее время.';
+          appointmentStatus.className = 'form-status success';
+          
+          // Очищаем форму
+          appointmentForm.reset();
+          
+          // Скрываем статус через 5 секунд
+          setTimeout(() => {
+            appointmentStatus.textContent = '';
+          }, 5000);
+        } else {
+          throw new Error('Ошибка отправки');
+        }
+      } catch (error) {
+        appointmentStatus.textContent = 'Ошибка отправки. Пожалуйста, попробуйте еще раз или свяжитесь с нами по телефону.';
+        appointmentStatus.className = 'form-status error';
+      } finally {
+        // Скрываем индикатор загрузки
+        appointmentSubmitBtn.disabled = false;
+        appointmentSubmitBtn.classList.remove('loading');
+      }
+    });
+
+    // Остальной JavaScript код (для других форм)
     const FORMCARRY_FORM_ID = "jKnCo9CZ4ap";
     const FORM_URL = `https://formcarry.com/s/${FORMCARRY_FORM_ID}`;
     const FORM_STORAGE_KEY = 'feedback_form_data';
@@ -1272,17 +1450,6 @@
     function clearErrors() {
       document.querySelectorAll('.error-message').forEach(el => el.style.display = 'none');
       document.querySelectorAll('input, textarea, select').forEach(el => el.classList.remove('error'));
-    }
-    function formatPhoneNumber(value) {
-      let numbers = value.replace(/\D/g, '');
-      if (numbers.startsWith('7') || numbers.startsWith('8')) numbers = '7' + numbers.substring(1);
-      numbers = numbers.substring(0, 11);
-      if (numbers.length === 0) return '';
-      else if (numbers.length <= 1) return '+7';
-      else if (numbers.length <= 4) return `+7 (${numbers.substring(1, 4)}`;
-      else if (numbers.length <= 7) return `+7 (${numbers.substring(1, 4)}) ${numbers.substring(4, 7)}`;
-      else if (numbers.length <= 9) return `+7 (${numbers.substring(1, 4)}) ${numbers.substring(4, 7)}-${numbers.substring(7, 9)}`;
-      else return `+7 (${numbers.substring(1, 4)}) ${numbers.substring(4, 7)}-${numbers.substring(7, 9)}-${numbers.substring(9, 11)}`;
     }
     phoneInput.addEventListener('input', function(e) {
       const oldValue = e.target.value;
